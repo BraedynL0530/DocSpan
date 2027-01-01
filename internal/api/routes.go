@@ -1,9 +1,13 @@
 package api
 
-import "net/http"
+import (
+	"database/sql"
+	"net/http"
+)
 
 type Server struct {
 	Mux *http.ServeMux
+	Db  *sql.DB
 }
 
 func NewServer() *Server {
