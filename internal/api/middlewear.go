@@ -51,3 +51,5 @@ func (s *Server) VerifyApiKey(key string) (bool, string, error) {
 	}
 	return true, tier, nil
 }
+
+//TODO: a way to upgrade api key

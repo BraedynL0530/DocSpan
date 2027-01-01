@@ -10,12 +10,14 @@ type Server struct {
 	Db  *sql.DB
 }
 
-func NewServer() *Server {
+func NewServer(db *sql.DB) *Server {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/lib-query/", SearchRelatedLibaries)
-	mux.HandleFunc("/lib-doc/", SimplfiedDocumentation)
+	mux.HandleFunc("GET /lib-query/", SearchRelatedLibaries)
+	mux.HandleFunc("GET /lib-doc/", SimplfiedDocumentation)
+	mux.HandleFunc("Get /", MainPage)
 
 	return &Server{
 		Mux: mux,
+		Db:  db,
 	}
 }
